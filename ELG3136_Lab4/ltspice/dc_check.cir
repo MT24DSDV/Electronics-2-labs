@@ -1,0 +1,15 @@
+* Part 1: DC operating point
+VCC vcc 0 15
+I1 0 in 0
+RS in 0 3.3k
+C1 in b 10u
+RF b c 680k
+RC vcc c 3.3k
+Q1 c b e QN
+RE e 0 4.3k
+C3 e 0 10u
+C2 c out 10u
+RL out 0 6.2k
+.model QN NPN(BF=171 IS=2e-15)
+.op
+.end

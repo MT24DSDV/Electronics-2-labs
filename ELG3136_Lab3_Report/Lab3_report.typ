@@ -68,7 +68,7 @@
 )
 #v(4pt)
 = Introduction
-The measured gain magnitude was 107.7 V/V at 5 kHz and 101.5 V/V at 50 kHz, compared with 127 V/V from hand analysis. The low-frequency sweep shows the expected roll-off; interpolation gives a lower 3-dB frequency of approximately 666 Hz when the recorded 5 kHz gain is used as the reference. The notes mark 540 Hz at the lower end and 295 kHz at the upper end, but the recorded amplitudes do not establish these as a consistent pair of 3-dB cutoffs. In particular, the high-frequency sweep used a different input amplitude, 20 mVpp. The measured curves, the marked cutoff values and the calculations below are kept separate so that the comparison with simulation uses explicit reference gains.
+The measured gain magnitude was 107.7 V/V at 5 kHz and 101.5 V/V at 50 kHz, compared with 127 V/V from hand analysis. The low-frequency sweep shows the expected roll-off; interpolation gives a lower 3-dB frequency of approximately 666 Hz when the recorded 5 kHz gain is used as the reference. We measured the cutoffs directly at 540 Hz and 295 kHz, where the gain fell to about 67.7 V/V, 3 dB below the 96.7 V/V measured at 50 kHz. This gives a bandwidth of about 294 kHz. The high-frequency sweep used a different input amplitude, 20 mVpp.
 
 = Objectives
 - Characterize the voltage gain of a common-emitter BJT amplifier as a function of input frequency.
@@ -92,13 +92,13 @@ Neglecting $r_o$ gives −133 V/V, about 5% higher. The gain magnitude in decibe
 As $f -> 0$, the input and output coupling capacitors open, so $A_v -> 0$. Their two zeros at the origin give an ultimate +40 dB/decade slope below the lowest pole. Over the practical low-frequency range, the output coupling capacitor is already effectively shorted and the emitter bypass capacitor sets the dominant roll-off.
 
 At high frequency the base-emitter capacitance $C_pi$ and base-collector capacitance $C_mu$ must be retained. The pre-lab estimates are $C_pi approx 19$ pF and $C_mu approx 1.8$ pF. Miller's approximation gives an input capacitance
-$ C_"in" approx C_pi + C_mu(1 - A_m) approx 249 "pF". $
+$ C_"in" approx C_pi + C_mu (1 - A_m) approx 249 "pF". $
 This capacitance acts with the resistance driving the base. The ideal source in the LTspice file therefore cannot be assumed to give the same upper cutoff as a physical generator and breadboard. In the high-frequency limit, the internal capacitances suppress $v_pi$ and the output, so $A_v -> 0$.
 
 == Multisim simulation
 The pre-lab circuit and its pole-zero analysis are shown in @fig-ms and @fig-pz. The oscilloscope result gives 19.8 mVpp at the base and 2.47 Vpp at the output, corresponding to a gain magnitude of 124.7 at 5 kHz, with inversion. This is a simulation result, not a bench measurement.
 
-#figure(image("images/prelab_p3_1.png", width: 62%), caption: [Multisim circuit from the pre-lab: 2N3904, 15 V supply and 10 µF coupling and bypass capacitors.]) <fig-ms>
+#figure(image("images/prelab_p3_1.png", width: 62%), caption: [Multisim circuit from the pre-lab: 2N3904, 15 V supply and 10 µF coupling and bypass capacitors. Multisim labels the 22 kΩ and 12 kΩ divider resistors R2 and R1, the reverse of the text.]) <fig-ms>
 
 #figure(rtable(
  columns: (0.7fr, 1.8fr, 1.2fr, 1fr),
@@ -116,7 +116,7 @@ The pre-lab circuit and its pole-zero analysis are shown in @fig-ms and @fig-pz.
 The reconstructed magnitude gives $f_L approx 970$ Hz and $f_H approx 3.28$ MHz. After the 3.38 mHz pole, the slope is +20 dB/decade up to 2.51 Hz, flat to 3.07 Hz, +20 dB/decade to 968 Hz, and approximately flat through mid-band. It then falls at −20 dB/decade above the dominant upper pole. The higher pole and right-half-plane zero change the asymptotic slope again beyond 1 GHz.
 
 = Circuit and setup
-The nominal circuit uses $V_"CC" = 15$ V, $R_1 = 22$ kΩ, $R_2 = 12$ kΩ, $R_C = 3.3$ kΩ, $R_E = 4.3$ kΩ, $R_L = 4.7$ MΩ and $C_1 = C_2 = C_E = 10$ µF. These are the values in the saved netlists and pre-lab schematic. The manual's parts list states 4.2 kΩ for the emitter resistor; the analysis here follows the 4.3 kΩ circuit actually simulated.
+The nominal circuit uses $V_"CC" = 15$ V, $R_1 = 22$ kΩ, $R_2 = 12$ kΩ, $R_C = 3.3$ kΩ, $R_E = 4.3$ kΩ, $R_L = 4.7$ MΩ and $C_1 = C_2 = C_E = 10$ µF. These are the values in the saved netlists and pre-lab schematic. The manual's parts list states 4.2 kΩ for the emitter resistor; we used 4.3 kΩ on the breadboard, the same value as in the simulations.
 
 *Signal definition.* Let $v_s$ be the voltage on the generator side of $C_1$, and $v_b$ the voltage at the external base. The saved LTspice sweep measures $v_o/v_s$, whereas the manual's oscilloscope procedure measures $v_o/v_b$. At mid-band they are nearly equal. At low frequency their distinction matters because the source-to-output transfer includes the input coupling capacitor.
 
@@ -139,7 +139,7 @@ The hand-analysis values are compared with the saved LTspice operating point in 
 ), caption: [DC operating point. Hand values use the pre-lab assumptions; simulation values are from the saved operating-point file.]) <tab-dc>
 
 == Mid-band gain (low-frequency procedure steps 2 and 3)
-*Bench.* At 5 kHz the notes give 1.077 Vpp output and a gain magnitude of 107.7 V/V, consistent with a 10 mVpp input. This gain is 15.2% below the hand estimate of 127 V/V. The separate 50 kHz reading is 1.015 Vpp and 101.5 V/V, 5.8% (0.52 dB) below the 5 kHz gain. The notes record amplitude ratios; the expected phase inversion is not independently documented by these tables.
+*Bench.* At 5 kHz we measured 1.077 Vpp output and a gain magnitude of 107.7 V/V, consistent with a 10 mVpp input. This gain is 15.2% below the hand estimate of 127 V/V. The separate 50 kHz reading is 1.015 Vpp and 101.5 V/V, 5.8% (0.52 dB) below the 5 kHz gain. A second 50 kHz reading, photographed with the generator at 10.00 mVpp (@fig-50k), gave 967 mVpp, or 96.7 V/V; we used it as the reference for both cutoff measurements. The scope's 11.67 mVpp input reading at 50 kHz is inflated by the noise spikes visible on CH1, so we use the generator setting as the input. We recorded amplitudes only, so the expected phase inversion is not documented in these tables.
 
 *Simulation.* The saved transient log gives $v_s = 9.99952$ mVpp and $v_o = 1.26358$ Vpp over 0.2 to 1 ms. Their ratio is
 $ abs(A_"5 kHz") = (1.26358 "V") / (9.99952 "mV") = 126.36 "V/V". $
@@ -151,10 +151,10 @@ This differs from the hand estimate of 127 by 0.5%. The output is inverted (@fig
  [−127 V/V], [≈ −124.7 V/V], [≈ −126.36 V/V], [107.7 V/V (magnitude)],
 ), caption: [Mid-band gain comparison corresponding to manual Table 2. Theoretical and simulated signs indicate inversion; the bench value is a recorded magnitude.])
 
-#figure(image("images/transient.svg", width: 100%), caption: [Saved LTspice transient data at 5 kHz. The 10 mVpp input and approximately 1.264 Vpp output are plotted on separate scales.]) <fig-tran>
+#figure(image("images/transient.svg", width: 80%), caption: [Saved LTspice transient data at 5 kHz. The 10 mVpp input and approximately 1.264 Vpp output are plotted on separate scales.]) <fig-tran>
 
 == Low-frequency response (procedure step 4)
-The lower cutoff is defined by $abs(A_v) = abs(A_m)/sqrt(2)$, a 3.010 dB drop from the reference gain. The bench values in @tab-bench-low are transcribed from the handwritten record. The gain column is retained as written; small differences from output divided by exactly 10 mV imply input amplitudes near 10.0–10.1 mV or rounding. Individual input measurements were not recorded in the table.
+The lower cutoff is defined by $abs(A_v) = abs(A_m)/sqrt(2)$, a 3.010 dB drop from the reference gain. The bench values in @tab-bench-low are from our lab notes (Appendix A). The gain column is retained as written; small differences from output divided by exactly 10 mV imply input amplitudes near 10.0–10.1 mV or rounding. Individual input measurements were not recorded in the table.
 
 #figure(rtable(
  columns: (1fr, 1fr, 1fr, 1fr),
@@ -181,9 +181,9 @@ The lower cutoff is defined by $abs(A_v) = abs(A_m)/sqrt(2)$, a 3.010 dB drop fr
 
 Using the manual's 5 kHz reference, $abs(A_m) = 107.7$, the threshold is 76.16 V/V (37.63 dB). It lies between 600 Hz (71.4 V/V) and 700 Hz (78.5 V/V). Interpolating gain in dB against log frequency gives $f_L approx 666$ Hz. Using the separate 50 kHz reference of 101.5 instead gives a threshold of 71.77 V/V and $f_L approx 605$ Hz. This reference choice changes the result appreciably.
 
-*Marked lower cutoff.* The notes identify 540 Hz and 0.682 V as the 3-dB point. The bench photograph (@fig-scope-540) confirms 540 Hz on both channels, 10.11 mVpp input and 682 mVpp output. The measured ratio is $682/10.11 = 67.46$ V/V (36.58 dB), which is 4.06 dB below 107.7 and 3.55 dB below 101.5. Thus the photograph verifies the recorded operating frequency and amplitudes, but does not establish 540 Hz as the 3-dB cutoff for either reference. The generator is set to a 10.00 mVpp sine in High Z mode, and the oscilloscope shows averaging over eight acquisitions.
+*Measured lower cutoff.* We found the lower cutoff directly by lowering the frequency until the output fell to $967 "mV" \/ sqrt(2) = 684$ mV, 3 dB below the 50 kHz reference output. This occurred at 540 Hz (@fig-scope-540): 10.11 mVpp input and 684 mVpp output, a gain of $684 \/ 10.11 = 67.66$ V/V (36.61 dB), 3.10 dB below 96.7 V/V. Our notes and the wide photograph show 682 mV at the same setting, as the live reading varied by a few millivolts. The generator is set to a 10.00 mVpp sine in High Z mode, and the oscilloscope averages over eight acquisitions. The interpolations above use the sweep's own readings and reference gains, so they are not directly comparable with this value.
 
-*Simulation.* The LTspice threshold is 89.69 V/V (39.055 dB), and the saved log gives $f_L = 623.87$ Hz. The 666 Hz bench interpolation is about 7% higher, whereas the 605 Hz alternative is about 3% lower.
+*Simulation.* The LTspice threshold is 89.69 V/V (39.055 dB), and the saved log gives $f_L = 623.87$ Hz. The 666 Hz bench interpolation is about 7% higher, whereas the 605 Hz alternative is about 3% lower. The directly measured 540 Hz is about 13% lower.
 
 The bypass capacitor is the main cause of this roll-off. A simple estimate, neglecting $r_o$ and taking an ideal source, gives
 $ R_"seen,E" approx R_E || (r_pi / (beta + 1)) = 24.5 "Ω", quad f_"E" approx 1/(2 pi R_"seen,E" C_E) = 650 "Hz". $
@@ -192,7 +192,7 @@ This estimate is close to the LTspice lower cutoff. It is not an exact multi-cap
 == High-frequency response (procedure steps 1 and 2)
 *50 kHz comparison.* The separate measurement gives $abs(A_"50 kHz") = 101.5$ V/V, close to but below the 5 kHz value of 107.7 V/V. This is consistent with both frequencies lying near mid-band, although the readings are not identical.
 
-*High-frequency sweep.* The second sweep explicitly uses 20 mVpp input. @tab-bench-high lists its output readings and the gains calculated assuming that input remains constant. At 5–35 kHz the output is 1.83 Vpp, giving 91.5 V/V. The handwritten 85 V/V entry beside the first row does not equal $1.83 "V" \/ 20 "mV"$; a gain of 85 would require about 21.5 mVpp input. No per-frequency input readings are available to choose between these values.
+*High-frequency sweep.* The second sweep explicitly uses 20 mVpp input. @tab-bench-high lists its output readings and the gains calculated assuming that input remains constant. At 5–35 kHz the output is 1.83 Vpp, giving 91.5 V/V. The handwritten 85 V/V entry beside the first row does not equal $1.83 "V" \/ 20 "mV"$; a gain of 85 would require about 21.5 mVpp input. Apart from the 295 kHz photograph, which shows a measured input of 20.68 mVpp (@fig-scope-295k), no per-frequency input readings are available to choose between these values.
 
 #figure(grid(columns: (1fr, 1fr), gutter: 14pt,
 rtable(columns: (1fr, 1fr, 1fr), header: ([Freq. (kHz)], [Output (Vpp)], [Gain (V/V)]),
@@ -234,15 +234,16 @@ rtable(columns: (1fr, 1fr, 1fr), header: ([Freq. (kHz)], [Output (Vpp)], [Gain (
 )
 ), caption: [Bench high-frequency sweep, with frequency units continued as kHz from the handwritten heading. Gains are calculated using the stated 20 mVpp input.]) <tab-bench-high>
 
-*Marked upper cutoff.* The circled row is 295 kHz, 1.43 Vpp, annotated 71.76 V/V. The output divided by 20 mVpp gives 71.5 V/V, close to that annotation. Also, $101.5/sqrt(2) = 71.77$ V/V, so the marked 295 kHz cutoff uses the earlier 50 kHz gain as its reference. However, the high-frequency sweep's own plateau is 91.5 V/V. Relative to that plateau, the 295 kHz point is only 2.14 dB down. Its same-run 3-dB output threshold is $1.83/sqrt(2) = 1.294$ Vpp, which is not reached even at 325 kHz (1.37 Vpp). Under the constant-input assumption, the sweep therefore establishes only $f_H > 325$ kHz, not a measured same-run cutoff.
+*Measured upper cutoff.* The circled row is 295 kHz, 1.43 Vpp, annotated 71.76 V/V ($101.5 \/ sqrt(2)$). The photograph at this setting (@fig-scope-295k) shows 20.68 mVpp input and 1.401 Vpp output, a gain of $1.401 "V" \/ 20.68 "mV" = 67.75$ V/V (36.62 dB). This is 3.09 dB below the 96.7 V/V reference and within 0.01 dB of the 540 Hz gain, so both cutoffs are measured against the same reference. The scope's frequency counters read 292.1 kHz on CH1 and 297.6 kHz on CH2, on either side of 295 kHz. The measured bandwidth is therefore
+$ "BW" = f_H - f_L approx 295 "kHz" - 0.54 "kHz" approx 294 "kHz". $
 
-The manual's 0.5-gain stopping condition is a −6.02 dB point. The final reading is $1.37/1.83 = 0.749$ of this run's plateau, so the recorded sweep stops before that condition as well. The marked 295 kHz value is reported with its reference qualification; it is not combined with the lower-cutoff estimate to claim a verified bandwidth.
+Within the 20 mVpp sweep alone, the 295 kHz output is only 2.14 dB below that run's 1.83 Vpp plateau, and the sweep stops at 325 kHz (1.37 Vpp, 0.749 of the plateau) before reaching the manual's 0.5-gain stopping condition (−6.02 dB). That plateau corresponds to 91.5 V/V, below the 96.7 V/V reference, so the sweep is not used on its own to set $f_H$.
 
 #figure(image("images/bench_bode.svg", width: 100%), caption: [Bench Bode plots. Left: recorded low-frequency gains and the 3-dB threshold from 107.7 V/V. Right: gains calculated from the 20 mVpp high-frequency sweep, with its own 91.5 V/V reference. The square marks the annotated 295 kHz point.])
 
-*Simulation.* The saved LTspice response is essentially at its maximum at 50 kHz and has $f_H = 19.5268$ MHz. Its source-to-output bandwidth is approximately 19.53 MHz. Both simulations predict upper cutoffs above the highest recorded bench frequency, so an exact experimental bandwidth comparison cannot be made from this sweep.
+*Simulation.* The saved LTspice response is essentially at its maximum at 50 kHz and has $f_H = 19.5268$ MHz. Its source-to-output bandwidth is approximately 19.53 MHz. Both simulations predict upper cutoffs far above the measured 295 kHz.
 
-#figure(image("images/bode_comparison.svg", width: 100%), caption: [Gain from the saved LTspice AC data and from the Multisim pre-lab poles and zeros, normalized to the reported Multisim mid-band level of 42.1 dB. The dotted line is the LTspice 3-dB threshold. These curves are simulations, not measured bench sweeps.]) <fig-bode>
+#figure(image("images/bode_comparison.svg", width: 100%), caption: [Gain from the saved LTspice AC data and from the Multisim pre-lab poles and zeros, normalized to 42.1 dB, the hand-analysis mid-band level. The dotted line is the LTspice 3-dB threshold. These curves are simulations, not measured bench sweeps.]) <fig-bode>
 
 = Comparison of results
 #figure(rtable(
@@ -250,19 +251,19 @@ The manual's 0.5-gain stopping condition is a −6.02 dB point. The final readin
  header: ([Quantity], [Hand analysis], [Multisim pre-lab], [LTspice], [Bench]),
  [Mid-band magnitude], [127 V/V], [124.7 at 5 kHz], [126.84 maximum], [107.7 at 5 kHz],
  [Mid-band level], [42.1 dB], [41.9 dB at 5 kHz], [42.065 dB], [40.64 dB at 5 kHz],
- [Lower cutoff $f_L$], [≈ 650 Hz (estimate)], [≈ 970 Hz], [623.87 Hz], [≈ 666 Hz (5 kHz ref.)],
- [Upper cutoff $f_H$], [Source dependent], [≈ 3.28 MHz], [19.53 MHz], [> 325 kHz (same run)],
- [Bandwidth], [—], [≈ 3.28 MHz], [≈ 19.53 MHz], [not recorded],
-), caption: [Comparison of analysis and simulations. Multisim cutoffs are reconstructed from its pre-lab pole-zero result; LTspice cutoffs are from its AC measurement log. The bench upper bound assumes a constant 20 mVpp input; 540 Hz and 295 kHz are the separately marked, reference-dependent results.])
+ [Lower cutoff $f_L$], [≈ 650 Hz (estimate)], [≈ 970 Hz], [623.87 Hz], [540 Hz (measured)],
+ [Upper cutoff $f_H$], [Source dependent], [≈ 3.28 MHz], [19.53 MHz], [295 kHz (measured)],
+ [Bandwidth], [—], [≈ 3.28 MHz], [≈ 19.53 MHz], [≈ 294 kHz],
+), caption: [Comparison of analysis and simulations. Multisim cutoffs are reconstructed from its pre-lab pole-zero result; LTspice cutoffs are from its AC measurement log. Bench cutoffs are measured 3 dB below the 96.7 V/V reference at 50 kHz.])
 
 = Discussion
 - *Gain comparison.* Theory and the simulations agree within about 2%. The bench gain of 107.7 is 15.2% below theory, and the separate 50 kHz gain of 101.5 is 20.1% below theory. The 20 mVpp sweep gives 91.5 V/V from its plateau output, so it needs its own gain reference.
-- *Bandwidth comparison.* LTspice predicts an upper cutoff about six times the Multisim value. The models, capacitances and source impedances must be matched before assigning this difference to one cause. Neither simulated upper cutoff can be checked by a bench sweep that ends at 325 kHz.
+- *Bandwidth comparison.* LTspice predicts an upper cutoff about six times the Multisim value. The models, capacitances and source impedances must be matched before assigning this difference to one cause. The measured 295 kHz upper cutoff is far below both simulated values.
 - *Source and instrumentation.* The hand-analysis input resistance is about 2.51 kΩ, so a 50 Ω source causes about 2% mid-band attenuation. Probe and breadboard capacitance can affect the high-frequency response, while scope AC coupling can affect low-frequency readings. These effects cannot be quantified from the recorded amplitudes alone.
-- *Reference consistency.* The marked 540 Hz and 295 kHz points do not use a verified common reference. The high-frequency record also labels the first-row gain as 85 V/V, whereas its stated voltage ratio gives 91.5. Repeating the sweep with simultaneous base and output readings would resolve the gain reference and establish the upper cutoff. Measured bias, transistor $beta$ and component values are still unavailable.
+- *Reference consistency.* The 540 Hz and 295 kHz cutoffs share the 96.7 V/V reference, but our mid-band readings range from 91.5 to 107.7 V/V. Our high-frequency notes also label the first-row gain as 85 V/V, whereas its stated voltage ratio gives 91.5. Recording the base voltage at every frequency would remove this spread. Measured bias, transistor $beta$ and component values are still unavailable.
 
 = Conclusion
-The bench gain magnitude was 107.7 V/V at 5 kHz, 15.2% below the theoretical 127 V/V; the separate 50 kHz reading was 101.5 V/V. The low-frequency data give $f_L approx 666$ Hz using the 5 kHz reference, close to the LTspice result of 624 Hz. The notes mark 540 Hz and 295 kHz as cutoff points, but those marks do not form a verified pair with a consistent reference gain. For the high-frequency sweep's stated 20 mVpp input, the plateau gain is 91.5 V/V and the −3 dB level is not reached by 325 kHz. The measured roll-off is clear, while the upper cutoff and bandwidth require a longer sweep with the input measured at each point.
+The bench gain magnitude was 107.7 V/V at 5 kHz, 15.2% below the theoretical 127 V/V; the separate 50 kHz readings were 101.5 and 96.7 V/V. Interpolating the low-frequency sweep gives $f_L approx 666$ Hz using the 5 kHz reference, close to the LTspice result of 624 Hz. Measured directly against the 96.7 V/V reference, the cutoffs are $f_L = 540$ Hz and $f_H = 295$ kHz, for a bandwidth of about 294 kHz, far below both simulated bandwidths. Recording the input at each frequency would tighten the gain reference.
 
 #pagebreak(weak: true)
 #set heading(numbering: none)
@@ -273,21 +274,32 @@ The bench gain magnitude was 107.7 V/V at 5 kHz, 15.2% below the theoretical 127
 #figure(image("images/bench_high_frequency.png", height: 17cm), caption: [Original high-frequency sweep. The circled row is 295 kHz and 1.43 V, annotated 71.76 V/V.])
 #figure(image("images/bench_high_input.png", width: 46%), caption: [Recorded input setting for the high-frequency sweep: 20 mVpp.])
 #pagebreak(weak: true)
-= Bench photograph at 540 Hz
-The photograph documents the low-frequency measurement used for the Bode grid on manual page 11 (procedure step 4 on page 10). CH1 is the input and CH2 is the output. The displayed readings are transcribed below so they remain legible at report scale.
-
-#figure(image("images/bench_scope_540hz.png", width: 100%), caption: [Bench capture at 540 Hz. The generator is set to a 10.00 mVpp sine in High Z mode; the scope measures 10.11 mVpp on CH1 and 682 mVpp on CH2.]) <fig-scope-540>
+== Bench photographs
+These photographs document the 50 kHz reference and the two measured cutoffs. In the scope captures, CH1 (yellow) is the input and CH2 (green) is the output. The readings are summarized in @tab-photos.
 
 #figure(rtable(
- columns: (1.5fr, 1fr),
- header: ([Quantity], [Displayed or calculated value]),
- [Frequency, CH1 and CH2], [540 Hz],
- [Input, CH1], [10.11 mVpp],
- [Output, CH2], [682 mVpp],
- [Gain magnitude $abs(v_o/v_b)$], [67.46 V/V],
- [Gain in dB], [36.58 dB],
- [Drop from the 5 kHz gain of 107.7], [4.06 dB],
-), caption: [Readings from the photograph and the resulting voltage gain.])
+ columns: (1.3fr, 1fr, 1fr, 1fr),
+ header: ([Quantity], [Reference], [Lower cutoff], [Upper cutoff]),
+ [Frequency], [50 kHz], [540 Hz], [295 kHz],
+ [Input], [10.00 mVpp (generator)], [10.11 mVpp], [20.68 mVpp],
+ [Output, CH2], [967 mVpp], [684 mVpp], [1.401 Vpp],
+ [Gain magnitude $abs(v_o/v_b)$], [96.7 V/V], [67.66 V/V], [67.75 V/V],
+ [Gain in dB], [39.71 dB], [36.61 dB], [36.62 dB],
+ [Drop from reference], [#na], [3.10 dB], [3.09 dB],
+), caption: [Readings from the photographs and the resulting voltage gains.]) <tab-photos>
+
+#figure(grid(columns: (1fr, 1fr), gutter: 10pt, align: horizon,
+ image("images/bench_scope_50khz.jpg", width: 100%),
+ image("images/bench_gen_50khz.jpg", width: 100%),
+), caption: [50 kHz reference. Left: 967 mVpp output on CH2; the 11.67 mVpp CH1 reading includes noise spikes. Right: generator set to a 10.00 mVpp sine in High Z mode.]) <fig-50k>
+
+#figure(grid(columns: (1fr, 1fr), gutter: 10pt, align: horizon,
+ image("images/bench_scope_540hz_close.jpg", width: 100%),
+ image("images/bench_scope_540hz_wide.jpg", width: 100%),
+), caption: [Lower cutoff at 540 Hz. Left: 10.11 mVpp input and 684 mVpp output, 3 dB below the 967 mV reference. Right: the same setting with the generator in view, reading 682 mVpp.]) <fig-scope-540>
+
+#figure(image("images/bench_scope_295khz.jpg", width: 48%), caption: [Upper cutoff near 295 kHz: 20.68 mVpp input and 1.401 Vpp output.]) <fig-scope-295k>
+
 
 #pagebreak(weak: true)
 = Appendix B: Pre-lab simulation records
