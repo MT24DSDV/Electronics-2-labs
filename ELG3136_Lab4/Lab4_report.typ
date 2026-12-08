@@ -64,7 +64,7 @@
   align: (left + bottom, left + bottom, left + bottom, left + bottom),
   [Name], [Marcel Traore], [Student ID], [\#300379484],
   [Name], [Tian Li ], [Student ID], [\#300303671],
-  [Date], [#text(fill: red)[add lab date]],
+  [Experiment date], [December 1, 2026], [Submission date], [December 7, 2026],
 )
 #v(4pt)
 = Introduction
@@ -99,7 +99,7 @@ $ abs(A_"5 kHz") = (2.033 "V") / (50.4 "mV") = 40.34 "V/V" quad (32.11 "dB"). $
 == Cutoff frequencies
 As in Lab 3, at a 3-dB frequency the output falls to 0.707 of its mid-band value:
 $ v_"out,3dB" = 0.707 times abs(A_v) times v_"in" approx 0.707 times 40 "V/V" times 50 "mVpp" = 1.41 "Vpp". $
-We raised the frequency from 5 kHz until the output fell to about 1.41 Vpp, then repeated this below 5 kHz.
+We raised the frequency from 5 kHz until the output fell to about 1.41 Vpp, then repeated this below 5 kHz. We also recorded the output from 10 kHz to 210 kHz to show the trend of the response (@fig-bode).
 
 - *Upper cutoff:* 1.422 Vpp at 215.6 kHz with 50.9 mVpp input (@fig-344, right), a gain of 27.94 V/V, 3.19 dB below mid-band.
 - *Lower cutoff:* 1.407 Vpp at 344 Hz with 51.1 mVpp input (@fig-344), a gain of 27.53 V/V, 3.32 dB below mid-band.
@@ -111,10 +111,8 @@ The bandwidth is $"BW" = f_H - f_L approx 215.3$ kHz.
   image("images/scope_215khz.png", width: 100%),
 ), caption: [Left: lower cutoff at 344 Hz, 1.407 Vpp output. Right: upper cutoff at 215.6 kHz, 1.422 Vpp output.]) <fig-344>
 
-#figure(
-  rect(width: 85%, height: 4.5cm, stroke: (dash: "dashed", paint: red), align(center + horizon, text(fill: red)[*Reminder:* add the frequency-response plot here when the data is available.])),
-  caption: [Measured frequency response.],
-) <fig-bode>
+#figure(image("images/frequency_response.png", width: 85%),
+  caption: [Measured frequency response. Circles are hand readings from the sweep with a 50.4 mVpp input assumed. Stars are the scope captures at 344 Hz and 215.6 kHz, which set $f_L$ and $f_H$. The sweep reads slightly low near 200 kHz, so it shows the trend only.]) <fig-bode>
 
 = Comparison of results
 #figure(rtable(
